@@ -4,6 +4,10 @@ Bir ders kaydını kısa bir dikey videoya dönüştürmek için **6 Türkçe aj
 
 **[Kurulum ZIP’ini indir](https://github.com/ahmedsaidkilic127/openbot-video-ekibi/releases/download/v1.0.0/video-ekibi.zip)** · [Model seçenekleri](#hangi-paketi-indirmeliyim) · [Örnek sahne planı](examples/shotlist.json) · [Kurulum sorunları](docs/kurulum.md)
 
+![Video ajanından Kesit, Risale Doğrulama, Senaryo, isteğe bağlı Stok Video Üretme ve Dikey Kurgu ajanlarına uzanan iş akışı](assets/akis.gif)
+
+[Şemayı hareketsiz görüntüle](assets/akis.png) · [Adımları örnek mesajlarla uygula](docs/uygulama.md)
+
 ## Hangi paketi indirmeliyim?
 
 Üç pakette de aynı altı ajan var. Sadece başlangıçtaki model seçimleri değişiyor. **Tek paket indirin.** Hesabınızda ilgili model yoksa içe aktardıktan sonra erişebildiğiniz bir modeli seçin.
