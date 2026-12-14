@@ -1,37 +1,64 @@
 # OpenBot Video Ekibi
 
-Risale derslerinden kısa dikey videolar hazırlamak için Türkçe görev talimatları ve altı OpenBot becerisi.
+Bir ders kaydını kısa bir dikey videoya dönüştürmek için **6 Türkçe ajan ve 6 beceri**. Kaydın hangi bölümünü kullanacağınıza karar verin, alıntıları kontrol edin, sahneleri planlayın ve kurguyu hazırlayın. Kendi metniniz varsa doğrudan Senaryo ile başlayabilirsiniz.
 
-[Kurulum paketini indir](https://hamidiye.site/dosyalar/video-ekibi/video-ekibi.zip) · [Örnek istekleri incele](https://hamidiye.site/dosyalar/video-ekibi/)
+**[Kurulum ZIP’ini indir](https://github.com/ahmedsaidkilic127/openbot-video-ekibi/releases/download/v1.0.0/video-ekibi.zip)** · [Model seçenekleri](#hangi-paketi-indirmeliyim) · [Örnek sahne planı](examples/shotlist.json) · [Kurulum sorunları](docs/kurulum.md)
 
-## Kurulum
+## Hangi paketi indirmeliyim?
 
-1. Bu depodaki `video-ekibi.zip` dosyasını açmadan kaydedin. GitHub’ın **Code → Download ZIP** seçeneği tüm depoyu indirir ve bu arşiv OpenBot'a doğrudan aktarılamaz.
-2. Kendi OpenBot sunucunuzda sahip veya yönetici olarak **Sunucu ayarları → Aktarım → Bu sunucuya içe aktar** seçeneğini açın.
-3. Paketi seçin. Önizlemede istediğiniz ajanları işaretleyin. Aynı adla kurulu ajanlar varsa ikinci bir kopya oluşabilir.
-4. Ajanlara erişebildiğiniz modelleri atayın. Kaynak kaydınızı Video ajanına ekleyin.
+Üç pakette de aynı altı ajan var. Sadece başlangıçtaki model seçimleri değişiyor. **Tek paket indirin.** Hesabınızda ilgili model yoksa içe aktardıktan sonra erişebildiğiniz bir modeli seçin.
 
-> Bu dersten 40 saniyelik bir dikey video planla. Önce seçtiğin kesiti ve ana fikri göster. Onayımı almadan ücretli üretime başlama.
-
-## Ekip
-
-| Ajan | Sorumluluk |
+| OpenBot kurulumunuz | İndireceğiniz dosya |
 | --- | --- |
-| [Video](agents/video/skills/video-ekibi-video/SKILL.md) | Yapımı ve teslimi yönetir. |
-| [Kesit](agents/kesit/skills/video-ekibi-kesit/SKILL.md) | Bağımsız bir bölüm seçer ve zamanlı döküm hazırlar. |
-| [Risale Doğrulama](agents/risale/skills/video-ekibi-risale/SKILL.md) | Duyulan sözle kaynak metni karşılaştırır. |
-| [Senaryo](agents/senaryo/skills/video-ekibi-senaryo/SKILL.md) | Açılış, sahne ve ses planını oluşturur. |
-| [Stok Video Üretme](agents/stok/skills/video-ekibi-stok/SKILL.md) | Görüntüleri ve kullanım lisanslarını inceler. |
-| [Dikey Kurgu](agents/kurgu/skills/video-ekibi-kurgu/SKILL.md) | Dikey kurgu, altyazı ve ses tasarımını üstlenir. |
+| Codex ve Antigravity kullanıyorum veya emin değilim | [Standart paket](https://github.com/ahmedsaidkilic127/openbot-video-ekibi/releases/download/v1.0.0/video-ekibi.zip) |
+| Tüm ajanları Codex ile başlatacağım | [Codex paketi](https://github.com/ahmedsaidkilic127/openbot-video-ekibi/releases/download/v1.0.0/video-ekibi-codex.zip) |
+| Tüm ajanları Antigravity ile başlatacağım | [Antigravity paketi](https://github.com/ahmedsaidkilic127/openbot-video-ekibi/releases/download/v1.0.0/video-ekibi-antigravity.zip) |
 
-Kendi kaynaklarınızı, model hesaplarınızı ve medya araçlarınızı bağlayın. Ajanlar birbirlerine erişemiyorsa teslim notlarını sıradaki ajana iletin. Paket özel otomasyon, hesap, sohbet geçmişi, kitap veya medya içermez.
+> GitHub’ın **Code → Download ZIP** düğmesi kaynak kodunun tamamını indirir. OpenBot için yukarıdaki paketlerden birini açmadan kullanın.
 
-## Paketi yeniden oluşturma
+## Telefondan kurulum
 
-Ajan profilleri `openbot-transfer.json` içinde, beceriler `agents/` altında bulunur. Depo kökünde aşağıdaki komutu çalıştırın.
+1. OpenBot’ta kendi sunucunuzu sahip veya yönetici hesabıyla açın. En az bir model hesabınız bağlı olsun.
+2. **Sunucu ayarları → Aktarım → Bu sunucuya içe aktar → Dosya seç** yolunu izleyin.
+3. İndirdiğiniz ZIP’i seçin. Önizlemede altı ajanı ve her birinde bir beceriyi kontrol edin. İhtiyacınız olanları işaretleyin. Aynı isimli ajanları yeniden aktarmak ikinci bir kopya oluşturabilir.
+4. Aktarımı onaylayın. Her ajan için **Model** ekranında bağlı hesabınızı ve kullanacağınız modeli kontrol edin. İlk deneme için **Video** yeterli.
 
-```sh
-git archive --format=zip --output=video-ekibi.zip HEAD openbot-transfer.json agents
-```
+Kurulumda terminal veya Python gerekmez. Paket hesap, API anahtarı, kitap arşivi, özel sohbet, zamanlanmış iş ya da medya aracı içermez. **MP4 teslimi** için ajanın görüntü ve ses dosyalarına ve çalışan bir kurgu aracına erişmesi gerekir.
 
-Komut son kaydedilmiş Git sürümünü kullanır. İlk paketin altı profili ve altı becerisi OpenBot 0.88.0 doğrulama koduyla kontrol edildi. Ayrı bir cihazda uçtan uca kurulum denenmedi.
+## İlk deneme
+
+Aşağıdaki metni **Video** ajanına gönderin. Kaynak dosyası yüklemeden iş akışını deneyebilirsiniz. Model kullanımınız hesabınızın tarifesine tabidir.
+
+> Sadece metinle deneme yap. Araç kullanma, başka ajan çağırma ve dosya yükleme. Aşağıdaki özgün metin için 12 saniyelik, 9:16 oranında üç sahne öner. Her sahnenin başlangıcını, bitişini, ekrandaki yazıyı ve kadrajını ver. Eksik malzemeleri say ve üretime geçmeden onayımı bekle.
+>
+> Bir avuç toprağa bir tohum bıraktım. Her sabah aynı saksıya baktım. Bir sabah, iki küçük yaprak vardı.
+
+**Beklenen sonuç** üç sahnelik bir taslak ve eksik malzeme listesi. Örneğin ilk dört saniyede avuç içindeki tohumu, sonraki bölümde saksıyı, son karede filizi görebilirsiniz. [Örnek JSON](examples/shotlist.json) ve [zamanlı altyazı](examples/tohum.srt) ile karşılaştırın.
+
+## Hangi ajana ne göndereceğim?
+
+| Ajan ve talimatı | Sizden gereken | Beklenen teslim |
+| --- | --- | --- |
+| [Video](agents/video/skills/video-ekibi-video/SKILL.md) | Kaynak, hedef süre ve onay sınırı | Proje planı, görev dağılımı, son kontrol |
+| [Kesit](agents/kesit/skills/video-ekibi-kesit/SKILL.md) | Ders kaydı, varsa döküm | Seçilen aralık, kesilmiş ses ve zamanlı metin |
+| [Risale Doğrulama](agents/risale/skills/video-ekibi-risale/SKILL.md) | Kesit ve karşılaştırılacak baskı | Kaynak listesi, doğrulanan ve belirsiz ifadeler |
+| [Senaryo](agents/senaryo/skills/video-ekibi-senaryo/SKILL.md) | Doğrulanmış satırlar veya özgün metin | Açılış, sahne listesi ve ses planı |
+| [Stok Video Üretme](agents/stok/skills/video-ekibi-stok/SKILL.md) | Sahne planı ve kullanım koşulları | Çekim seçenekleri, lisans kayıtları ve kurguya teslim |
+| [Dikey Kurgu](agents/kurgu/skills/video-ekibi-kurgu/SKILL.md) | Klipler, ses ve onaylı metin | Araç varsa MP4 ve SRT, yoksa kurgu planı |
+
+**Ders kaydıyla** Video → Kesit → Risale Doğrulama → Senaryo → gerekiyorsa Stok Video Üretme → Dikey Kurgu sırasını izleyin. **Kendi çekimlerinizle** Senaryo → Dikey Kurgu yeterli olabilir. Ajanlar arası iletişim yoksa önceki ajanın teslim notunu ve dosyalarını sıradakine iletin.
+
+[Altı ajan için hazır mesajlar ve teslim örneği](docs/uygulama.md) · [Kendi sisteminize uyarlama ve Python komutları](docs/entegrasyon.md)
+
+## Depoda ne var?
+
+| Yol | İşlevi |
+| --- | --- |
+| [video-ekibi.zip](video-ekibi.zip) | Ana daldaki standart OpenBot paketi |
+| [openbot-transfer.json](openbot-transfer.json) | Ajan profilleri, model tercihleri ve beceri yolları |
+| [agents/](agents/) | Her rolün düzenlenebilir SKILL.md talimatları |
+| [examples/](examples/) | Doldurulmuş örnekler, sahne listesi ve SRT |
+| [tools/](tools/) ve [tests/](tests/) | Paket oluşturma, altyazı dönüştürme ve testler |
+| [index.html](index.html) | Standart ZIP ile aynı klasörde açılabilen tanıtım sayfası |
+
+Bağımsız topluluk çalışması. Paketler OpenBot **0.88.0** aktarım ve beceri doğrulayıcılarıyla kontrol edildi. Farklı bir telefonda uçtan uca üretim testi yapılmadı.

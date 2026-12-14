@@ -1,0 +1,15 @@
+{
+  "project_id": "tohum-01",
+  "version": 1,
+  "topic": "Tohumun filizlenişi",
+  "source": "Özgün anlatım",
+  "duration_sec": 12,
+  "aspect_ratio": "9:16",
+  "width": 1080,
+  "height": 1920,
+  "voice_mode": "sessiz",
+  "stage": "plan",
+  "external_upload_allowed": false,
+  "paid_media_allowed": false,
+  "publish_allowed": false
+}

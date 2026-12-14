@@ -8,6 +8,10 @@ Her sahne için duygu, eylem ve kadrajdan arama terimleri çıkar. İzinli arşi
 Önce mevcut proje kaydını incele. Sağlayıcı kimliği, sadeleştirilmiş kaynak adresi ve varsa dosya özetiyle önceki çekimleri ele. Geçmiş kayıt yoksa denetimin kapsamını belirt. Görüntüyü boyunca incele. Dikey kırpmada ana konu, filigran, okunur yazılar ve kesme payını kontrol et. Her çekim için başlangıç ve bitiş, hedef sahne ve seçim gerekçesi ver.
 HANDOFF.json içinde proje kodu, sahneler, dosya veya kaynak, lisans bilgisi, ses, metin ve eksikleri topla. Dikey Kurgu’ya gönder. Devam ederken yalnız değişen çekimleri yeniden denetle. Yayın yapma.
 
+## Uygulama
+
+Kullanıcı kendi çekimlerini verdiyse önce bunları değerlendir. İnternet erişimi yoksa sahne başına arama önerisi ver. Bulunmamış çekimlere bağlantı veya lisans uydurma.
+
 ## Örnek istek
 Bu sahne listesi için daha önce kullanılmamış dikey çekimler ve lisans kaynakları bul.
 

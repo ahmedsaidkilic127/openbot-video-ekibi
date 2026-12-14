@@ -1,0 +1,11 @@
+1
+00:00:00,000 --> 00:00:04,000
+Bir avuç toprağa bir tohum bıraktım.
+
+2
+00:00:04,000 --> 00:00:08,500
+Her sabah aynı saksıya baktım.
+
+3
+00:00:08,500 --> 00:00:12,000
+Bir sabah, iki küçük yaprak vardı.

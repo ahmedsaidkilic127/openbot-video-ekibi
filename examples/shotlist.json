@@ -1,0 +1,11 @@
+{
+  "project_id": "tohum-01",
+  "version": 1,
+  "duration_sec": 12,
+  "estimated": true,
+  "scenes": [
+    {"id": 1, "start_sec": 0, "end_sec": 4, "text": "Bir avuç toprağa bir tohum bıraktım.", "visual": "Avuç içindeki tohuma yaklaş."},
+    {"id": 2, "start_sec": 4, "end_sec": 8.5, "text": "Her sabah aynı saksıya baktım.", "visual": "Sabah ışığında saksıyı aynı açıdan göster."},
+    {"id": 3, "start_sec": 8.5, "end_sec": 12, "text": "Bir sabah, iki küçük yaprak vardı.", "visual": "Filizin iki yaprağına odaklan."}
+  ]
+}
