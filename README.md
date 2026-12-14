@@ -4,9 +4,22 @@ Bir ders kaydını kısa bir dikey videoya dönüştürmek için **6 Türkçe aj
 
 **[Kurulum ZIP’ini indir](https://github.com/ahmedsaidkilic127/openbot-video-ekibi/releases/download/v1.0.0/video-ekibi.zip)** · [Model seçenekleri](#hangi-paketi-indirmeliyim) · [Örnek sahne planı](examples/shotlist.json) · [Kurulum sorunları](docs/kurulum.md)
 
-![Video ajanından Kesit, Risale Doğrulama, Senaryo, isteğe bağlı Stok Video Üretme ve Dikey Kurgu ajanlarına uzanan iş akışı](assets/akis.gif)
+## Dersten dikey videoya
 
-[Şemayı hareketsiz görüntüle](assets/akis.png) · [Adımları örnek mesajlarla uygula](docs/uygulama.md)
+**[14 bölümlük animasyonu izle](https://hamidiye.site/dosyalar/video-ekibi/akis.html)** · [MP4 indir](https://raw.githubusercontent.com/ahmedsaidkilic127/openbot-video-ekibi/main/assets/akis.mp4) · [Altı ajanı tek şemada gör](assets/akis.png)
+
+Oynatıcıda istediğiniz bölüme geçebilirsiniz. 01:12–01:48 arasındaki örnek ders kesitinin 36 saniyelik bir film için nasıl bölündüğünü izleyin. Flow, stok görüntü ve kendi klipleriniz aynı sahne için alternatif yollardır.
+
+![Ders kaydından teslim ve revizyona kadar kaynak doğrulama, sahne seçimi, kare üretimi, kurgu ve ses denetimini gösteren 14 bölümlük animasyon](assets/akis.gif)
+
+| Filmdeki zaman | Gösterilen işlem |
+| --- | --- |
+| 00:00–00:18 | Proje kaydı, kaynağa göre görev dağılımı ve kesit seçimi |
+| 00:18–00:36 | Basılı kaynakla karşılaştırma, üç açılış ve sahne süreleri |
+| 00:36–01:00 | Görüntü yolları, ilk ve son kare, Flow çekimi ve stok lisansı |
+| 01:00–01:24 | Altyazı, konuşma, müzik, ortam sesi, teslim ve revizyon |
+
+Animasyon örnek bir üretim kurulumunu gösterir. Görünen dış araçlar ve özel otomasyonlar ZIP’e dahil değildir. [Ajanlara gönderilecek örnek mesajları inceleyin.](docs/uygulama.md)
 
 ## Hangi paketi indirmeliyim?
 

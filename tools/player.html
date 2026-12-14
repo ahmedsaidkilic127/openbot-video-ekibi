@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dersten dikey videoya · OpenBot Video Ekibi</title>
+<style>
+*{box-sizing:border-box}body{background:#080f19;color:#f1f7ff;font:16px/1.5 system-ui;margin:0}
+main{width:min(1170px,94%);margin:3vh auto}header,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{font-weight:700;letter-spacing:.06em;font-size:14px;color:#6ceac6}a{color:#94baff}
+h1{font-size:clamp(24px,4vw,42px);line-height:1.2;margin:.6em 0}p{color:#adc2d8}
+section{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:start}
+video{display:block;width:100%;aspect-ratio:100/79;background:#0a1321;border-radius:16px}
+button,select{font:inherit;cursor:pointer;background:#142439;color:inherit;border:1px solid #334c62;border-radius:10px;padding:10px 14px;text-align:left}
+button:hover,button:focus-visible,button[aria-current=true]{border-color:#6ceac6;color:#6ceac6;background:#183843}
+button:disabled{opacity:.45;cursor:default}
+aside{display:grid;gap:5px}aside button{font-size:15px;padding:8px 10px}span{color:#ffcd81;font-variant-numeric:tabular-nums;margin-right:10px}
+input{width:100%;margin:14px 0 0;accent-color:#6ceac6}nav{margin:8px 0}nav button{text-align:center;flex:1}
+select{display:none;width:100%;margin:0 0 10px}#note{margin:14px 0}#note strong{color:#6ceac6}
+@media(max-width:850px){section{display:block}aside{display:none}select{display:block}nav button{padding:10px 3px;font-size:15px}header{font-size:12px}}
+</style>
+<main>
+<header>OPENBOT · VİDEO EKİBİ <a href="https://github.com/ahmedsaidkilic127/openbot-video-ekibi">GitHub ↗</a></header>
+<h1>Dersten dikey videoya</h1>
+<select aria-label="Bölüm seç"></select>
+<section>
+<div>
+<video muted playsinline preload="metadata" src="akis.mp4" aria-label="Video üretim aşamalarının sessiz animasyonu"></video>
+<input type="range" min="0" step="0.05" value="0" aria-label="Video zamanı">
+<nav><button id="prev">← Önceki</button><button id="play">Oynat</button><button id="next">Sonraki →</button></nav>
+<div id="note" aria-live="polite"></div>
+</div>
+<aside aria-label="Bölümler"></aside>
+</section>
+<p>Bu sessiz animasyon örnek üretim sürecini gösterir. Flow, Hydrogen, Claude Code, HyperFrames ve ElevenLabs gibi araçlar kurulum paketine dahil değildir.</p>
+<a href="akis.mp4" download>MP4 indir</a>
+</main>
+<script>
+const chapters=/*CHAPTERS*/,seconds=/*SECONDS*/;
+const $=s=>document.querySelector(s),v=$('video'),menu=$('select');
+let current=-1;
+function show(i){
+ if(i===current)return;
+ current=i;
+ menu.selectedIndex=i;
+ [...$('aside').children].forEach((item,j)=>item.setAttribute('aria-current',j===i));
+ $('#prev').disabled=i===0;
+ $('#next').disabled=i===chapters.length-1;
+ const [agent,title,file,summary,rule]=chapters[i];
+ $('#note').innerHTML='<strong>'+agent+' · '+file+'</strong><br>'+summary+' '+rule;
+}
+function go(i){
+ i=Math.max(0,Math.min(chapters.length-1,i));
+ v.currentTime=i*seconds+.08;
+ show(i);
+}
+chapters.forEach(([,title],i)=>{
+ const n=i*seconds,stamp=Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
+ const button=document.createElement('button');
+ button.innerHTML='<span>'+stamp+'</span>'+title;
+ button.onclick=()=>go(i);
+ $('aside').append(button);
+ menu.add(new Option(stamp+' · '+title,i));
+});
+menu.onchange=()=>go(menu.selectedIndex);
+$('#prev').onclick=()=>go(current-1);
+$('#next').onclick=()=>go(current+1);
+$('#play').onclick=()=>v.paused?v.play():v.pause();
+v.onplay=()=>$('#play').textContent='Duraklat';
+v.onpause=()=>$('#play').textContent=v.ended?'Tekrar izle':'Oynat';
+const seek=$('input');
+seek.max=chapters.length*seconds;
+seek.oninput=()=>{v.currentTime=Number(seek.value)};
+v.ontimeupdate=()=>{
+ seek.value=v.currentTime;
+ show(Math.min(chapters.length-1,Math.floor(v.currentTime/seconds)));
+};
+v.onclick=()=>$('#play').click();
+show(0);
+</script>
+</html>
